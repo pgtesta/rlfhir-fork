@@ -206,21 +206,6 @@
             {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLObservationComplicanzeRad}}
           </td>
         </tr>
-        <tr>
-          <td>RAD</td>
-          <td>
-            {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLObservationPrecedentiEsamiEseguitiRad.page.md}}
-          </td>
-          <td>
-            <a href="http://hl7.org/fhir/R4/observation.html">Observation</a>
-          </td>
-          <td>
-            Profilo che descrive i precedenti esami eseguiti
-          </td>
-          <td>
-            {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLObservationPrecedentiEsamiEseguitiRad}}
-          </td>
-        </tr>
  <td>RAD</td>
  <td>
  {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLImagingStudyRad.page.md}}
@@ -650,7 +635,7 @@
             <a href="http://hl7.org/fhir/R4/medicationrequest.html">MedicationRequest</a>
           </td>
           <td>
-            Profilo che descrive la richiesta di terapia farmacologica in Pronto Soccorso
+            Profilo che descrive la richiesta di terapia farmacologica prescritta in Pronto Soccorso
           </td>
           <td>
             {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLMedicationRequestTerapiaPSVPS}}
@@ -665,7 +650,7 @@
             <a href="http://hl7.org/fhir/R4/medicationrequest.html">MedicationRequest</a>
           </td>
           <td>
-            Profilo che descrive la terapia farmacologica prescritta alla dimissione
+            Profilo che descrive la terapia farmacologica prescritta alla dimissione dal Pronto Soccorso
           </td>
           <td>
             {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLMedicationRequestVPS}}
@@ -1661,13 +1646,9 @@
             {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLObservationAssensoDissensoDonazioneOrganiPSS}}
           </td>
         </tr>
-        <tr>
           <td>PSS</td>
-          <td>
+          <td> 
             {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLProcedureProtesiImpiantiAusiliPSS.page.md}}
-        <tr>
-          <td>PAI</td>
-          <td><a href="https://simplifier.net/guide/progetto-fhir-rl-core-sviluppo/home/profili-ed-estensioni/raccolta-profili/rlprocedurepai.page.md?version=current">RLProcedurePAI</a>
           </td>
           <td>
             <a href="http://hl7.org/fhir/R4/procedure.html">Procedure</a>
@@ -1756,7 +1737,8 @@
         </tr>
         <tr>
         <td>PAI</td>
-          <td><a href="https://simplifier.net/guide/progetto-fhir-rl-core-sviluppo/home/profili-ed-estensioni/raccolta-profili/rlorganizationerogatorepai.page.md?version=current">RLOrganizationErogatorePAI</a>
+          <td>
+            {{pagelink:Home/Profili-ed-Estensioni/Raccolta-profili/RLOrganizationErogatorePAI.page.md}}
           </td>
           <td>
             <a href="http://hl7.org/fhir/R4/organization.html">Organization</a>
