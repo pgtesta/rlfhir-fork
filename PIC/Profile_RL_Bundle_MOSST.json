@@ -39,10 +39,10 @@
         "id": "Bundle.type",
         "path": "Bundle.type",
         "short": "Tipo di Bundle",
-        "definition": "Valore fisso su \"message\"",
+        "definition": "Valore fisso su \"searchset\"",
         "min": 1,
         "max": "1",
-        "fixedCode": "message"
+        "fixedCode": "searchset"
       },
       {
         "id": "Bundle.timestamp",
