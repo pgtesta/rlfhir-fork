@@ -1,13 +1,13 @@
 ---
 name: ig-rl-promote-draft-live
-description: "Promote committed and validated IG-RL-Sviluppo master.html and version changes to the IG-RL-Draft and IG-RL-Live guide sets."
+description: "Promote structurally validated IG-RL-Sviluppo master.html and version changes to the IG-RL-Draft and IG-RL-Live guide sets."
 argument-hint: "Provide the source commit or describe the committed and validated Sviluppo changes to promote"
 user-invocable: true
 ---
 
 # Promote IG-RL Sviluppo Changes to Draft and Live
 
-Promote only committed and validated changes made to the development guide by `ig-rl-sviluppo-versioning`. The only permitted paths are:
+Promote only committed and structurally validated changes made to the development guide by `ig-rl-sviluppo-versioning`. The only permitted paths are:
 
 - Source: `guides/IG-RL-sviluppo/styles/RL-css/master.html` and `guides/IG-RL-sviluppo/guide.yaml`
 - Draft: `guides/IG-RL-draft/styles/RL-css/master.html` and `guides/IG-RL-draft/guide.yaml`
@@ -19,13 +19,21 @@ In `master.html`, the only promotable source change is the date value in the `Da
 
 1. Identify the source commit containing the Sviluppo changes. Use the commit supplied by the user or establish it unambiguously from repository history. If the source commit cannot be identified, ask; do not use uncommitted or merely staged source changes.
 2. Verify that the source `master.html` and `guide.yaml` changes are committed and that no later uncommitted source edits would be included in the promotion. If there are later edits, stop and ask which state to promote.
-3. Confirm that the source changes have been validated. Inspect available validation evidence or run the relevant configured validation. If validation cannot be established, stop and report what is missing; do not describe the changes as validated.
+3. Run the repository-local structural validation before the preview:
+   - Inspect only the two permitted Sviluppo source paths in the source commit.
+   - Confirm that the source `master.html` commit diff changes only the `Data ultimo aggiornamento` date.
+   - Confirm that the source `guide.yaml` commit diff changes only the `version` scalar.
+   - Confirm that the source version has three numeric components and is a valid semantic version string.
+   - Confirm that the source date matches `DD/MM/YYYY`.
+   - Confirm that Draft and Live versions are lower than the source version.
+   - Confirm that there are no uncommitted or staged changes on the six permitted paths.
+   This structural validation proves only repository consistency and promotion scope. It is not a FHIR IG build or conformance validation.
 4. Read the source and both destinations. Check that the source `guide.yaml` has a three-part numeric version, that the source `master.html` date is in `DD/MM/YYYY` format, and that the committed source changes are limited to that date value and the `version` key.
 5. Inspect current changes to all six paths. If either destination has uncommitted or independent changes that the promotion would overwrite, stop and ask before proceeding.
 
 ## Procedure
 
-1. Prepare a preview for both targets. Show the source commit, validation evidence, source version, the exact version value to apply, and a concise diff for each destination's `master.html` and `guide.yaml`.
+1. Prepare a preview for both targets. Show the source commit, structural validation result, source version, the exact version value to apply, and a concise diff for each destination's `master.html` and `guide.yaml`.
 2. Ask for approval before applying the promotion unless the user has already explicitly approved this exact promotion.
 3. After approval, update only the date value in each destination `master.html` to match the identified committed source date. Preserve every other destination `master.html` byte/content. In each destination `guide.yaml`, change only the `version` scalar to the source version. Do not copy the full source files.
 4. Inspect the final diff and verify:
@@ -33,7 +41,12 @@ In `master.html`, the only promotable source change is the date value in the `Da
    - Both destination `master.html` date values match the identified source date value; no other destination `master.html` content changed.
    - Each destination's `version` equals the source version.
    - All other destination YAML content is unchanged.
-5. Run the relevant validation for the promoted guides. Report exactly what was run and its result. Do not commit unless the user asks.
+5. Run structural validation for the promoted guides:
+   - Verify that exactly the four destination paths were changed by the promotion.
+   - Verify both destination dates equal the source date.
+   - Verify both destination versions equal the source version.
+   - Verify no other destination `master.html` or YAML content changed.
+   Report exactly which checks passed or failed. Do not commit unless the user asks.
 
 ## Guardrails
 
@@ -46,4 +59,4 @@ In `master.html`, the only promotable source change is the date value in the `Da
 
 ## Completion Report
 
-Report the source commit, validation evidence, promoted destination files, version applied, post-promotion validation, and any target intentionally left unchanged.
+Report the source commit, structural validation evidence, promoted destination files, version applied, post-promotion structural validation, and any target intentionally left unchanged.

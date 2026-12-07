@@ -5,7 +5,7 @@
 
 ## Descrizione
 
-Il profilo RLBundleMOSST è stato strutturato a partire dalla risorsa generica FHIR [Bundle](http://hl7.org/fhir/R4/bundle.html) ed è volto a descrivere il contenuto del Bundle inviato da SGDT a MOSST.
+Il profilo RLBundleMOSST è stato strutturato a partire dalla risorsa generica FHIR [Bundle](http://hl7.org/fhir/R4/bundle.html) ed è volto a descrivere il contenuto del Bundle inviato da SGDT a MOSST. 
 
 Di seguito è presentato il contenuto del profilo in diversi formati. La corrispondente definizione è consultabile al seguente link: {{link:https://fhir.siss.regione.lombardia.it/StructureDefinition/RLBundleMOSST}}.
 
