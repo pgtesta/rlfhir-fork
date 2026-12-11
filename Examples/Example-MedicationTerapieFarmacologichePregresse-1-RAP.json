@@ -1,0 +1,23 @@
+{
+  "resourceType": "Medication",
+  "id": "Example-MedicationTerapieFarmacologichePregresse-1-RAP",
+  "meta": {
+    "lastUpdated": "2026-12-09T11:00:00+01:00",
+    "profile": [
+      "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLMedicationTerapieFarmacologichePregresseRAP"
+    ],
+    "versionId": "1"
+  },
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.whocc.no/atc",
+        "code": "A02BC01",
+        "display": "Omeprazolo"
+      }
+    ]
+  },
+  "batch": {
+    "lotNumber": "L12345"
+  }
+}

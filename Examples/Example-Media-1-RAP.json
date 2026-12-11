@@ -1,0 +1,20 @@
+{
+  "resourceType": "Media",
+  "id": "Example-Media-1-RAP",
+  "meta": {
+    "lastUpdated": "2026-12-09T11:00:00+01:00",
+    "profile": [
+      "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLMediaRAP"
+    ],
+    "versionId": "1"
+  },
+  "status": "completed",
+  "subject": {
+    "reference": "Patient/a1b2c3d4-1234-5678-9abc-def012345678",
+    "display": "Mario Rossi"
+  },
+  "content": {
+    "contentType": "image/png",
+    "data": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg=="
+  }
+}
