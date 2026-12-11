@@ -1,0 +1,153 @@
+{
+  "resourceType": "StructureDefinition",
+  "url": "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLProcedureProceduraCampioneRAP",
+  "name": "RLProcedureProceduraCampioneRAP",
+  "title": "Procedure Procedura Campione RAP",
+  "status": "draft",
+  "date": "2026-12-09",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Procedure",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Procedure",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Procedure",
+        "path": "Procedure",
+        "short": "Procedura campione"
+      },
+      {
+        "id": "Procedure.extension",
+        "path": "Procedure.extension",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "url"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Procedure.extension:method",
+        "path": "Procedure.extension",
+        "sliceName": "method",
+        "short": "Metodo o tecnica utilizzata per l'esecuzione della procedura",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Extension",
+            "profile": [
+              "http://hl7.org/fhir/StructureDefinition/procedure-method"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Procedure.extension:approachBodyStructure",
+        "path": "Procedure.extension",
+        "sliceName": "approachBodyStructure",
+        "short": "Struttura anatomica utilizzata come sede di accesso per la procedura",
+        "min": 0,
+        "max": "1",
+        "type": [
+          {
+            "code": "Extension",
+            "profile": [
+              "http://hl7.org/fhir/StructureDefinition/procedure-approachBodyStructure"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Procedure.code",
+        "path": "Procedure.code",
+        "short": "Codice identificativo della procedura",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Procedure.code.coding.code",
+        "path": "Procedure.code.coding.code",
+        "short": "Valore del codice",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "Procedure.code.coding.system",
+        "path": "Procedure.code.coding.system",
+        "short": "Sistema di codifica",
+        "min": 1,
+        "max": "1",
+        "fixedUri": "http://loinc.org"
+      },
+      {
+        "id": "Procedure.code.coding.version",
+        "path": "Procedure.code.coding.version",
+        "short": "Versione del sistema di codifica",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Procedure.code.coding.display",
+        "path": "Procedure.code.coding.display",
+        "short": "Descrizione leggibile del codice",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Procedure.performed[x]",
+        "path": "Procedure.performed[x]",
+        "min": 1,
+        "max": "1",
+        "short": "Quando la procedura è stata eseguita",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "Procedure.bodySite",
+        "path": "Procedure.bodySite",
+        "short": "Sede anatomica interessata dalla procedura",
+        "min": 0,
+        "max": "*"
+      },
+      {
+        "id": "Procedure.bodySite.coding.code",
+        "path": "Procedure.bodySite.coding.code",
+        "short": "Valore del codice",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "Procedure.bodySite.coding.system",
+        "path": "Procedure.bodySite.coding.system",
+        "short": "Sistema di codifica",
+        "min": 1,
+        "max": "1",
+        "fixedUri": "http://loinc.org"
+      },
+      {
+        "id": "Procedure.bodySite.coding.version",
+        "path": "Procedure.bodySite.coding.version",
+        "short": "Versione del sistema di codifica",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Procedure.bodySite.coding.display",
+        "path": "Procedure.bodySite.coding.display",
+        "short": "Descrizione leggibile del codice",
+        "min": 0,
+        "max": "1"
+      }
+    ]
+  }
+}

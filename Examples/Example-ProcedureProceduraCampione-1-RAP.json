@@ -1,0 +1,46 @@
+{
+  "resourceType": "Procedure",
+  "id": "Example-ProcedureProceduraCampione-1-RAP",
+  "meta": {
+    "lastUpdated": "2026-12-09T11:00:00+01:00",
+    "profile": [
+      "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLProcedureProceduraCampioneRAP"
+    ],
+    "versionId": "1"
+  },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/procedure-method",
+      "valueCodeableConcept": {
+        "text": "Resezione endoscopica"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/procedure-approachBodyStructure",
+      "valueReference": {
+        "reference": "BodyStructure/Example-BodyStructure-1-RAP",
+        "display": "Lume del colon"
+      }
+    }
+  ],
+  "status": "completed",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "29300-1",
+        "display": "Procedure"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/a1b2c3d4-1234-5678-9abc-def012345678",
+    "display": "Mario Rossi"
+  },
+  "performedDateTime": "2026-12-01T09:00:00+01:00",
+  "bodySite": [
+    {
+      "text": "Colon discendente"
+    }
+  ]
+}

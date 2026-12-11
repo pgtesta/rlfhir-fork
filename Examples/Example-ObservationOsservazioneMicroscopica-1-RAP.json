@@ -1,0 +1,39 @@
+{
+  "resourceType": "Observation",
+  "id": "Example-ObservationOsservazioneMicroscopica-1-RAP",
+  "meta": {
+    "lastUpdated": "2026-12-09T11:00:00+01:00",
+    "profile": [
+      "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLObservationOsservazioneRAP"
+    ],
+    "versionId": "1"
+  },
+  "status": "final",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "22635-7",
+        "display": "Pathology report microscopic observation"
+      }
+    ]
+  },
+  "specimen": {
+    "reference": "Specimen/Example-Specimen-1-RAP"
+  },
+  "hasMember": [
+    {
+      "reference": "Observation/Example-ObservationAP-1-RAP"
+    }
+  ],
+  "derivedFrom": [
+    {
+      "reference": "Media/Example-Media-1-RAP"
+    }
+  ],
+  "note": [
+    {
+      "text": "Adenocarcinoma ben differenziato che infiltra la sottomucosa."
+    }
+  ]
+}
