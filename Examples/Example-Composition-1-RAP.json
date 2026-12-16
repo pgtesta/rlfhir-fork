@@ -1,0 +1,399 @@
+{
+  "resourceType": "Composition",
+  "id": "Example-Composition-1-RAP",
+  "meta": {
+    "lastUpdated": "2026-12-09T11:00:00+01:00",
+    "profile": [
+      "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLCompositionRAP"
+    ],
+    "versionId": "1"
+  },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/composition-clinicaldocument-versionNumber",
+      "valueString": "1"
+    }
+  ],
+  "status": "final",
+  "type": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "11526-1",
+        "display": "Pathology study"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/a1b2c3d4-1234-5678-9abc-def012345678",
+    "display": "Mario Rossi"
+  },
+  "encounter": {
+    "reference": "Encounter/7a8b9c0d-1e2f-4a3b-8c4d-5e6f7a8b9c0d"
+  },
+  "date": "2026-12-04T10:15:00+01:00",
+  "author": [
+    {
+      "reference": "PractitionerRole/3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f",
+      "display": "Anna Bianchi - Anatomo patologo"
+    },
+    {
+      "reference": "Device/Example-DeviceHeader-1-RAP"
+    }
+  ],
+  "title": "Referto di anatomia patologica",
+  "attester": [
+    {
+      "mode": "legal",
+      "time": "2026-12-04T10:20:00+01:00",
+      "party": {
+        "reference": "PractitionerRole/3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f",
+        "display": "Anna Bianchi - Anatomo patologo"
+      }
+    },
+    {
+      "mode": "professional",
+      "party": {
+        "reference": "PractitionerRole/3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f",
+        "display": "Anna Bianchi - Anatomo patologo"
+      }
+    }
+  ],
+  "custodian": {
+    "reference": "Organization/6f7a8b9c-0d1e-4f2a-8b3c-4d5e6f7a8b9c"
+  },
+  "event": [
+    {
+      "detail": [
+        {
+          "reference": "PractitionerRole/3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f",
+          "display": "Anna Bianchi - Anatomo patologo"
+        }
+      ]
+    }
+  ],
+  "section": [
+    {
+      "title": "Storia Clinica",
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "22636-5",
+            "display": "Referto patologico anamnesi rilevante"
+          }
+        ]
+      },
+      "author": [
+        {
+          "reference": "PractitionerRole/3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f",
+          "display": "Anna Bianchi - Anatomo patologo"
+        }
+      ],
+      "text": {
+        "status": "generated",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Storia clinica del paziente.</p></div>"
+      },
+      "section": [
+        {
+          "title": "Quesito Diagnostico",
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "29299-5",
+                "display": "Motivo della visita"
+              }
+            ]
+          },
+          "author": [
+            {
+              "reference": "PractitionerRole/3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f",
+              "display": "Anna Bianchi - Anatomo patologo"
+            }
+          ],
+          "text": {
+            "status": "generated",
+            "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Sospetta lesione neoplastica del colon discendente.</p></div>"
+          },
+          "entry": [
+            {
+              "reference": "Observation/Example-ObservationQuesitoDiagnostico-1-RAP"
+            }
+          ]
+        },
+        {
+          "title": "Terapie Farmacologiche Pregresse",
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "8677-7",
+                "display": "History of Medication use"
+              }
+            ]
+          },
+          "author": [
+            {
+              "reference": "PractitionerRole/3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f",
+              "display": "Anna Bianchi - Anatomo patologo"
+            }
+          ],
+          "text": {
+            "status": "generated",
+            "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Omeprazolo.</p></div>"
+          },
+          "entry": [
+            {
+              "reference": "MedicationStatement/Example-MedicationStatementTerapieFarmacologichePregresse-1-RAP"
+            }
+          ]
+        },
+        {
+          "title": "Terapia Oncologica Pregressa",
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "103567-4",
+                "display": "Terapia oncologica pregressa"
+              }
+            ]
+          },
+          "author": [
+            {
+              "reference": "PractitionerRole/3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f",
+              "display": "Anna Bianchi - Anatomo patologo"
+            }
+          ],
+          "text": {
+            "status": "generated",
+            "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Chemioterapia adiuvante.</p></div>"
+          },
+          "entry": [
+            {
+              "reference": "MedicationStatement/Example-MedicationStatementTerapiaOncologicaPregressa-1-RAP"
+            }
+          ]
+        },
+        {
+          "title": "Precedenti Trattamenti e Procedure",
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "47519-4",
+                "display": "History of procedures"
+              }
+            ]
+          },
+          "author": [
+            {
+              "reference": "PractitionerRole/3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f",
+              "display": "Anna Bianchi - Anatomo patologo"
+            }
+          ],
+          "text": {
+            "status": "generated",
+            "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Colonscopia 2024.</p></div>"
+          },
+          "entry": [
+            {
+              "reference": "Procedure/Example-ProcedureTrattamentiPregressi-1-RAP"
+            }
+          ]
+        },
+        {
+          "title": "Indagini Radiologiche",
+          "code": {
+            "coding": [
+              {
+                "system": "http://loinc.org",
+                "code": "55114-3",
+                "display": "Prior imaging procedure descriptions"
+              }
+            ]
+          },
+          "author": [
+            {
+              "reference": "PractitionerRole/3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f",
+              "display": "Anna Bianchi - Anatomo patologo"
+            }
+          ],
+          "text": {
+            "status": "generated",
+            "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>TC addome.</p></div>"
+          },
+          "entry": [
+            {
+              "reference": "ImagingStudy/Example-ImagingStudy-1-RAP"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Procedura",
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "29300-1",
+            "display": "Procedure"
+          }
+        ]
+      },
+      "author": [
+        {
+          "reference": "PractitionerRole/3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f",
+          "display": "Anna Bianchi - Anatomo patologo"
+        }
+      ],
+      "text": {
+        "status": "generated",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Polipectomia endoscopica.</p></div>"
+      },
+      "entry": [
+        {
+          "reference": "Observation/Example-ObservationProcedura-1-RAP"
+        }
+      ]
+    },
+    {
+      "title": "Osservazione Macroscopica",
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "22634-0",
+            "display": "Pathology report gross observation"
+          }
+        ]
+      },
+      "author": [
+        {
+          "reference": "PractitionerRole/3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f",
+          "display": "Anna Bianchi - Anatomo patologo"
+        }
+      ],
+      "text": {
+        "status": "generated",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Frammento polipoide di 12 mm.</p></div>"
+      },
+      "entry": [
+        {
+          "reference": "Observation/Example-ObservationOsservazioneMacroscopica-1-RAP"
+        }
+      ]
+    },
+    {
+      "title": "Osservazione Microscopica",
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "22635-7",
+            "display": "Pathology report microscopic observation"
+          }
+        ]
+      },
+      "author": [
+        {
+          "reference": "PractitionerRole/3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f",
+          "display": "Anna Bianchi - Anatomo patologo"
+        }
+      ],
+      "text": {
+        "status": "generated",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Adenocarcinoma ben differenziato.</p></div>"
+      },
+      "entry": [
+        {
+          "reference": "Observation/Example-ObservationOsservazioneMicroscopica-1-RAP"
+        }
+      ]
+    },
+    {
+      "title": "Stato del Margine",
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "33755-0",
+            "display": "Distanza di carcinoma dal margine profondo"
+          }
+        ]
+      },
+      "author": [
+        {
+          "reference": "PractitionerRole/3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f",
+          "display": "Anna Bianchi - Anatomo patologo"
+        }
+      ],
+      "text": {
+        "status": "generated",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Margine libero.</p></div>"
+      },
+      "entry": [
+        {
+          "reference": "Observation/Example-ObservationStatoMargine-1-RAP"
+        }
+      ]
+    },
+    {
+      "title": "Epicrisi",
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "85691-4",
+            "display": "Risultato dell'autopsia Narrativa"
+          }
+        ]
+      },
+      "author": [
+        {
+          "reference": "PractitionerRole/3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f",
+          "display": "Anna Bianchi - Anatomo patologo"
+        }
+      ],
+      "text": {
+        "status": "generated",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Quadro compatibile con adenocarcinoma in stadio iniziale.</p></div>"
+      }
+    },
+    {
+      "title": "Diagnosi",
+      "code": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "22637-3",
+            "display": "Pathology report final diagnosis"
+          }
+        ]
+      },
+      "author": [
+        {
+          "reference": "PractitionerRole/3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f",
+          "display": "Anna Bianchi - Anatomo patologo"
+        }
+      ],
+      "text": {
+        "status": "generated",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Adenocarcinoma del colon discendente pT1.</p></div>"
+      },
+      "entry": [
+        {
+          "reference": "Observation/Example-ObservationDiagnosiAP-1-RAP"
+        },
+        {
+          "reference": "Observation/Example-ObservationClassificazioneTumore-1-RAP"
+        },
+        {
+          "reference": "Observation/Example-ObservationFormulaTumore-1-RAP"
+        }
+      ]
+    }
+  ]
+}

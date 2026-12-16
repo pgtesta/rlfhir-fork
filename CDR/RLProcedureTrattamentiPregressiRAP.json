@@ -1,0 +1,92 @@
+{
+  "resourceType": "StructureDefinition",
+  "url": "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLProcedureTrattamentiPregressiRAP",
+  "name": "RLProcedureTrattamentiPregressiRAP",
+  "title": "Procedure Precedenti Trattamenti RAP",
+  "status": "draft",
+  "date": "2026-12-09",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Procedure",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Procedure",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Procedure",
+        "path": "Procedure",
+        "short": "Precedenti trattamenti e procedure chirurgiche e diagnostiche"
+      },
+      {
+        "id": "Procedure.code",
+        "path": "Procedure.code",
+        "short": "Codice identificativo della procedura",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "Procedure.code.coding.code",
+        "path": "Procedure.code.coding.code",
+        "short": "Valore del codice",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "Procedure.code.coding.system",
+        "path": "Procedure.code.coding.system",
+        "short": "Sistema di codifica",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "Procedure.code.coding.version",
+        "path": "Procedure.code.coding.version",
+        "short": "Versione del sistema di codifica",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Procedure.code.coding.display",
+        "path": "Procedure.code.coding.display",
+        "short": "Descrizione leggibile del codice",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Procedure.status",
+        "path": "Procedure.status",
+        "min": 1,
+        "max": "1",
+        "short": "Stato della procedura"
+      },
+      {
+        "id": "Procedure.performed[x]",
+        "path": "Procedure.performed[x]",
+        "min": 0,
+        "max": "1",
+        "short": "Quando la procedura è stata eseguita",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "Procedure.subject",
+        "path": "Procedure.subject",
+        "min": 1,
+        "max": "1",
+        "short": "Soggetto sul quale si effettua la procedura",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPatientCore"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

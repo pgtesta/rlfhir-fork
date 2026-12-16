@@ -1,0 +1,31 @@
+{
+  "resourceType": "Specimen",
+  "id": "Example-Specimen-1-RAP",
+  "meta": {
+    "lastUpdated": "2026-12-09T11:00:00+01:00",
+    "profile": [
+      "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLSpecimenRAP"
+    ],
+    "versionId": "1"
+  },
+  "identifier": [
+    {
+      "system": "urn:oid:2.16.840.1.113883.2.9.2.30.4.1",
+      "value": "C2026-004512-A"
+    }
+  ],
+  "status": "available",
+  "container": [
+    {
+      "type": {
+        "coding": [
+          {
+            "system": "http://loinc.org",
+            "code": "74384-9",
+            "display": "Contenitore del campione"
+          }
+        ]
+      }
+    }
+  ]
+}

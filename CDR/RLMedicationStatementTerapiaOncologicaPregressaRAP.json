@@ -1,0 +1,128 @@
+{
+  "resourceType": "StructureDefinition",
+  "url": "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLMedicationStatementTerapiaOncologicaPregressaRAP",
+  "name": "RLMedicationStatementTerapiaOncologicaPregressaRAP",
+  "title": "MedicationStatement Terapia Oncologica Pregressa RAP",
+  "status": "draft",
+  "date": "2026-12-09",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "MedicationStatement",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/MedicationStatement",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "MedicationStatement",
+        "path": "MedicationStatement",
+        "short": "Terapia oncologica pregressa"
+      },
+      {
+        "id": "MedicationStatement.medication[x]",
+        "path": "MedicationStatement.medication[x]",
+        "short": "Farmaco: riferimento alla Medication o codice del farmaco",
+        "min": 1,
+        "max": "1",
+        "type": [
+          {
+            "code": "CodeableConcept"
+          },
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLMedicationTerapieFarmacologichePregresseRAP"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "MedicationStatement.effective[x]",
+        "path": "MedicationStatement.effective[x]",
+        "min": 0,
+        "max": "1",
+        "short": "Data o data/ora di assunzione del farmaco",
+        "type": [
+          {
+            "code": "dateTime"
+          }
+        ]
+      },
+      {
+        "id": "MedicationStatement.status",
+        "path": "MedicationStatement.status",
+        "min": 1,
+        "max": "1",
+        "short": "Stato della dichiarazione di terapia"
+      },
+      {
+        "id": "MedicationStatement.subject",
+        "path": "MedicationStatement.subject",
+        "min": 1,
+        "max": "1",
+        "short": "Paziente a cui si riferisce la dichiarazione",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPatientCore"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "MedicationStatement.partOf",
+        "path": "MedicationStatement.partOf",
+        "min": 0,
+        "max": "*",
+        "short": "Procedura nell'ambito della quale è stata registrata o gestita l'assunzione",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLProcedureTrattamentiPregressiRAP"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "MedicationStatement.dosage.route",
+        "path": "MedicationStatement.dosage.route",
+        "min": 0,
+        "max": "1",
+        "short": "Via di somministrazione"
+      },
+      {
+        "id": "MedicationStatement.dosage.site",
+        "path": "MedicationStatement.dosage.site",
+        "min": 0,
+        "max": "*",
+        "short": "Sito anatomico di somministrazione"
+      },
+      {
+        "id": "MedicationStatement.dosage.doseAndRate.dose[x]",
+        "path": "MedicationStatement.dosage.doseAndRate.dose[x]",
+        "min": 0,
+        "max": "1",
+        "short": "Intervallo di dose",
+        "type": [
+          {
+            "code": "Range"
+          }
+        ]
+      },
+      {
+        "id": "MedicationStatement.dosage.doseAndRate.rate[x]",
+        "path": "MedicationStatement.dosage.doseAndRate.rate[x]",
+        "min": 0,
+        "max": "1",
+        "short": "Intervallo di velocità di somministrazione",
+        "type": [
+          {
+            "code": "Range"
+          }
+        ]
+      }
+    ]
+  }
+}

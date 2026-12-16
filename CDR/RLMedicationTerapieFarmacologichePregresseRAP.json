@@ -1,0 +1,65 @@
+{
+  "resourceType": "StructureDefinition",
+  "url": "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLMedicationTerapieFarmacologichePregresseRAP",
+  "name": "RLMedicationTerapieFarmacologichePregresseRAP",
+  "title": "Medication Terapie Farmacologiche Pregresse RAP",
+  "status": "draft",
+  "date": "2026-12-09",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Medication",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Medication",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Medication",
+        "path": "Medication",
+        "short": "Farmaco delle terapie pregresse"
+      },
+      {
+        "id": "Medication.code",
+        "path": "Medication.code",
+        "short": "Codice identificativo",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "Medication.code.coding.code",
+        "path": "Medication.code.coding.code",
+        "short": "Valore del codice",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "Medication.code.coding.system",
+        "path": "Medication.code.coding.system",
+        "short": "Sistema di codifica",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "Medication.code.coding.version",
+        "path": "Medication.code.coding.version",
+        "short": "Versione del sistema di codifica",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Medication.code.coding.display",
+        "path": "Medication.code.coding.display",
+        "short": "Descrizione leggibile del codice",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Medication.batch.lotNumber",
+        "path": "Medication.batch.lotNumber",
+        "min": 0,
+        "max": "1",
+        "short": "Numero di lotto"
+      }
+    ]
+  }
+}

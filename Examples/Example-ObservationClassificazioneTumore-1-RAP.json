@@ -1,0 +1,36 @@
+{
+  "resourceType": "Observation",
+  "id": "Example-ObservationClassificazioneTumore-1-RAP",
+  "meta": {
+    "lastUpdated": "2026-12-09T11:00:00+01:00",
+    "profile": [
+      "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLObservationClassificazioneTumoreRAP"
+    ],
+    "versionId": "1"
+  },
+  "status": "final",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "22036-8",
+        "display": "Classificazione tumore"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/a1b2c3d4-1234-5678-9abc-def012345678",
+    "display": "Mario Rossi"
+  },
+  "hasMember": [
+    {
+      "reference": "Observation/Example-ObservationAP-1-RAP"
+    }
+  ],
+  "specimen": {
+    "reference": "Specimen/Example-Specimen-1-RAP"
+  },
+  "derivedFrom": [
+    { "reference": "Media/Example-Media-1-RAP" }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "resourceType": "ImagingStudy",
+  "id": "Example-ImagingStudy-1-RAP",
+  "meta": {
+    "lastUpdated": "2026-12-09T11:00:00+01:00",
+    "profile": [
+      "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLImagingStudyRAP"
+    ],
+    "versionId": "1"
+  },
+  "status": "available",
+  "subject": {
+    "reference": "Patient/a1b2c3d4-1234-5678-9abc-def012345678",
+    "display": "Mario Rossi"
+  },
+  "started": "2026-11-20T08:30:00+01:00",
+  "modality": [
+    {
+      "system": "http://dicom.nema.org/resources/ontology/DCM",
+      "code": "CT",
+      "display": "Computed Tomography"
+    }
+  ],
+  "description": "TC addome con mezzo di contrasto"
+}

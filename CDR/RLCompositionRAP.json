@@ -1,0 +1,1985 @@
+{
+  "resourceType": "StructureDefinition",
+  "url": "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLCompositionRAP",
+  "name": "RLCompositionRAP",
+  "title": "Composition RAP",
+  "status": "draft",
+  "date": "2026-12-09",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Composition",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Composition",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Composition",
+        "path": "Composition",
+        "short": "Referto di Anatomia Patologica"
+      },
+      {
+        "id": "Composition.extension",
+        "path": "Composition.extension",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "url"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Composition.extension:versionNumber",
+        "path": "Composition.extension",
+        "sliceName": "versionNumber",
+        "short": "Identificatore specifico della versione per la composizione",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "Extension",
+            "profile": [
+              "http://hl7.org/fhir/StructureDefinition/composition-clinicaldocument-versionNumber"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.extension:informationRecipient",
+        "path": "Composition.extension",
+        "sliceName": "informationRecipient",
+        "short": "Professionisti sanitari che ricevono una copia del documento (es. MMG/PLS)",
+        "comment": "Riferimento a PractitionerCore | OrganizationCore",
+        "min": 0,
+        "max": "*",
+        "type": [
+          {
+            "code": "Extension",
+            "profile": [
+              "http://hl7.eu/fhir/StructureDefinition/information-recipient"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.status",
+        "path": "Composition.status",
+        "min": 1,
+        "max": "1",
+        "short": "Stato del documento"
+      },
+      {
+        "id": "Composition.type",
+        "path": "Composition.type",
+        "min": 1,
+        "max": "1",
+        "short": "Tipologia di documento"
+      },
+      {
+        "id": "Composition.type.coding.code",
+        "path": "Composition.type.coding.code",
+        "min": 1,
+        "max": "1",
+        "short": "Codice per il tipo di documento",
+        "fixedCode": "11526-1"
+      },
+      {
+        "id": "Composition.type.coding.system",
+        "path": "Composition.type.coding.system",
+        "min": 1,
+        "max": "1",
+        "short": "Sistema di codifica",
+        "comment": "LOINC (OID 2.16.840.1.113883.6.1)",
+        "fixedUri": "http://loinc.org"
+      },
+      {
+        "id": "Composition.type.coding.version",
+        "path": "Composition.type.coding.version",
+        "min": 0,
+        "max": "1",
+        "short": "Versione del sistema di codifica"
+      },
+      {
+        "id": "Composition.type.coding.display",
+        "path": "Composition.type.coding.display",
+        "min": 0,
+        "max": "1",
+        "short": "Descrizione leggibile del codice",
+        "fixedString": "Pathology study"
+      },
+      {
+        "id": "Composition.title",
+        "path": "Composition.title",
+        "min": 1,
+        "max": "1",
+        "short": "Titolo del documento",
+        "fixedString": "Referto di anatomia patologica"
+      },
+      {
+        "id": "Composition.date",
+        "path": "Composition.date",
+        "min": 1,
+        "max": "1",
+        "short": "Giorno e ora della creazione dell'istanza del documento"
+      },
+      {
+        "id": "Composition.subject",
+        "path": "Composition.subject",
+        "min": 0,
+        "max": "1",
+        "short": "Paziente a cui si riferisce il documento",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPatientCore"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.author",
+        "path": "Composition.author",
+        "short": "Autore del documento",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "profile",
+              "path": "resolve()"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        },
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerRoleCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLOrganizationCore",
+              "http://hl7.org/fhir/StructureDefinition/Device"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.author:medicoRefertante",
+        "path": "Composition.author",
+        "sliceName": "medicoRefertante",
+        "short": "Medico refertante",
+        "min": 1,
+        "max": "*",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerRoleCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLOrganizationCore"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.author:device",
+        "path": "Composition.author",
+        "sliceName": "device",
+        "short": "Dispositivo e/o applicazione software che ha generato il documento",
+        "min": 1,
+        "max": "*",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "http://hl7.org/fhir/StructureDefinition/Device"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.custodian",
+        "path": "Composition.custodian",
+        "min": 0,
+        "max": "1",
+        "short": "Organizzazione incaricata della custodia del documento",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLOrganizationCore"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.attester",
+        "path": "Composition.attester",
+        "short": "Professionisti che attestano la validità del documento",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "value",
+              "path": "mode"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        },
+        "min": 1,
+        "max": "*"
+      },
+      {
+        "id": "Composition.attester:legalAuthenticator",
+        "path": "Composition.attester",
+        "sliceName": "legalAuthenticator",
+        "short": "Firmatario del documento FHIR",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Composition.attester:legalAuthenticator.mode",
+        "path": "Composition.attester.mode",
+        "min": 1,
+        "max": "1",
+        "short": "Tipo di attestazione",
+        "fixedCode": "legal"
+      },
+      {
+        "id": "Composition.attester:legalAuthenticator.time",
+        "path": "Composition.attester.time",
+        "min": 1,
+        "max": "1",
+        "short": "Quando è stato firmato il documento"
+      },
+      {
+        "id": "Composition.attester:legalAuthenticator.party",
+        "path": "Composition.attester.party",
+        "min": 0,
+        "max": "1",
+        "short": "Riferimento al firmatario",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerRoleCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerCore"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.attester:authenticator",
+        "path": "Composition.attester",
+        "sliceName": "authenticator",
+        "short": "Soggetto che effettua la validazione clinica del documento",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Composition.attester:authenticator.mode",
+        "path": "Composition.attester.mode",
+        "min": 1,
+        "max": "1",
+        "short": "Tipo di attestazione",
+        "fixedCode": "professional"
+      },
+      {
+        "id": "Composition.attester:authenticator.party",
+        "path": "Composition.attester.party",
+        "min": 0,
+        "max": "1",
+        "short": "Riferimento al validatore",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerRoleCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerCore"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.encounter",
+        "path": "Composition.encounter",
+        "min": 0,
+        "max": "1",
+        "short": "Contesto dell'atto descritto",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLEncounterCore"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.event",
+        "path": "Composition.event",
+        "min": 0,
+        "max": "*",
+        "short": "Evento clinico documentato"
+      },
+      {
+        "id": "Composition.event.detail",
+        "path": "Composition.event.detail",
+        "min": 0,
+        "max": "*",
+        "short": "Soggetto che effettua il serviceEvent",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerRoleCore"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.section",
+        "path": "Composition.section",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "code"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Composition.section:notizieCliniche",
+        "path": "Composition.section",
+        "sliceName": "notizieCliniche",
+        "short": "Notizie cliniche",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.title",
+        "path": "Composition.section.title",
+        "min": 0,
+        "max": "1",
+        "short": "Titolo della sezione",
+        "fixedString": "Storia Clinica"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.code",
+        "path": "Composition.section.code",
+        "min": 0,
+        "max": "1",
+        "short": "Codice che identifica il tipo di sezione"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.code.coding.system",
+        "path": "Composition.section.code.coding.system",
+        "min": 0,
+        "max": "1",
+        "short": "Sistema di codifica",
+        "comment": "LOINC (OID 2.16.840.1.113883.6.1)",
+        "fixedUri": "http://loinc.org"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.code.coding.version",
+        "path": "Composition.section.code.coding.version",
+        "min": 0,
+        "max": "1",
+        "short": "Versione del sistema di codifica"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.code.coding.code",
+        "path": "Composition.section.code.coding.code",
+        "min": 0,
+        "max": "1",
+        "short": "Valore del codice",
+        "fixedCode": "22636-5"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.code.coding.display",
+        "path": "Composition.section.code.coding.display",
+        "min": 0,
+        "max": "1",
+        "short": "Descrizione leggibile del codice"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.text",
+        "path": "Composition.section.text",
+        "min": 0,
+        "max": "1",
+        "short": "Contenuto narrativo della sezione"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.author",
+        "path": "Composition.section.author",
+        "min": 1,
+        "max": "*",
+        "short": "Autore della sezione",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerRoleCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLOrganizationCore"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section",
+        "path": "Composition.section.section",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "pattern",
+              "path": "code"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:anamnesi",
+        "path": "Composition.section.section",
+        "sliceName": "anamnesi",
+        "short": "Anamnesi",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:anamnesi.title",
+        "path": "Composition.section.section.title",
+        "min": 0,
+        "max": "1",
+        "short": "Titolo della sezione"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:anamnesi.code",
+        "path": "Composition.section.section.code",
+        "min": 0,
+        "max": "1",
+        "short": "Codice che identifica il tipo di sezione"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:anamnesi.code.coding.system",
+        "path": "Composition.section.section.code.coding.system",
+        "min": 0,
+        "max": "1",
+        "short": "Sistema di codifica",
+        "comment": "LOINC (OID 2.16.840.1.113883.6.1)",
+        "fixedUri": "http://loinc.org"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:anamnesi.code.coding.version",
+        "path": "Composition.section.section.code.coding.version",
+        "min": 0,
+        "max": "1",
+        "short": "Versione del sistema di codifica"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:anamnesi.code.coding.code",
+        "path": "Composition.section.section.code.coding.code",
+        "min": 0,
+        "max": "1",
+        "short": "Valore del codice",
+        "fixedCode": "11329-0"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:anamnesi.code.coding.display",
+        "path": "Composition.section.section.code.coding.display",
+        "min": 0,
+        "max": "1",
+        "short": "Descrizione leggibile del codice"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:anamnesi.text",
+        "path": "Composition.section.section.text",
+        "min": 0,
+        "max": "1",
+        "short": "Contenuto narrativo della sezione"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:anamnesi.entry",
+        "path": "Composition.section.section.entry",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "profile",
+              "path": "resolve()"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:anamnesi.entry:condition",
+        "path": "Composition.section.section.entry",
+        "sliceName": "condition",
+        "short": "Anamnesi (Condition)",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLConditionCore"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:anamnesi.entry:familyMemberHistory",
+        "path": "Composition.section.section.entry",
+        "sliceName": "familyMemberHistory",
+        "short": "Anamnesi familiare (FamilyMemberHistory)",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLFamilyMemberHistoryCore"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:quesitoDiagnostico",
+        "path": "Composition.section.section",
+        "sliceName": "quesitoDiagnostico",
+        "short": "Quesito Diagnostico",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:quesitoDiagnostico.title",
+        "path": "Composition.section.section.title",
+        "min": 0,
+        "max": "1",
+        "short": "Titolo della sezione"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:quesitoDiagnostico.code",
+        "path": "Composition.section.section.code",
+        "min": 0,
+        "max": "1",
+        "short": "Codice che identifica il tipo di sezione"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:quesitoDiagnostico.code.coding.system",
+        "path": "Composition.section.section.code.coding.system",
+        "min": 0,
+        "max": "1",
+        "short": "Sistema di codifica",
+        "comment": "LOINC (OID 2.16.840.1.113883.6.1)",
+        "fixedUri": "http://loinc.org"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:quesitoDiagnostico.code.coding.version",
+        "path": "Composition.section.section.code.coding.version",
+        "min": 0,
+        "max": "1",
+        "short": "Versione del sistema di codifica"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:quesitoDiagnostico.code.coding.code",
+        "path": "Composition.section.section.code.coding.code",
+        "min": 0,
+        "max": "1",
+        "short": "Valore del codice",
+        "fixedCode": "29299-5"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:quesitoDiagnostico.code.coding.display",
+        "path": "Composition.section.section.code.coding.display",
+        "min": 0,
+        "max": "1",
+        "short": "Descrizione leggibile del codice"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:quesitoDiagnostico.text",
+        "path": "Composition.section.section.text",
+        "min": 0,
+        "max": "1",
+        "short": "Contenuto narrativo della sezione"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:quesitoDiagnostico.author",
+        "path": "Composition.section.section.author",
+        "min": 1,
+        "max": "*",
+        "short": "Autore della sezione",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerRoleCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLOrganizationCore"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:quesitoDiagnostico.entry",
+        "path": "Composition.section.section.entry",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "profile",
+              "path": "resolve()"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:quesitoDiagnostico.entry:quesitoDiagnostico",
+        "path": "Composition.section.section.entry",
+        "sliceName": "quesitoDiagnostico",
+        "short": "Quesito diagnostico (Observation)",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLObservationQuesitoDiagnosticoRAP"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:allergie",
+        "path": "Composition.section.section",
+        "sliceName": "allergie",
+        "short": "Allergie",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:allergie.title",
+        "path": "Composition.section.section.title",
+        "min": 0,
+        "max": "1",
+        "short": "Titolo della sezione",
+        "fixedString": "Allergie"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:allergie.code",
+        "path": "Composition.section.section.code",
+        "min": 0,
+        "max": "1",
+        "short": "Codice che identifica il tipo di sezione"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:allergie.code.coding.system",
+        "path": "Composition.section.section.code.coding.system",
+        "min": 0,
+        "max": "1",
+        "short": "Sistema di codifica",
+        "comment": "LOINC (OID 2.16.840.1.113883.6.1)",
+        "fixedUri": "http://loinc.org"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:allergie.code.coding.version",
+        "path": "Composition.section.section.code.coding.version",
+        "min": 0,
+        "max": "1",
+        "short": "Versione del sistema di codifica"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:allergie.code.coding.code",
+        "path": "Composition.section.section.code.coding.code",
+        "min": 0,
+        "max": "1",
+        "short": "Valore del codice",
+        "fixedCode": "48765-2"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:allergie.code.coding.display",
+        "path": "Composition.section.section.code.coding.display",
+        "min": 0,
+        "max": "1",
+        "short": "Descrizione leggibile del codice"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:allergie.text",
+        "path": "Composition.section.section.text",
+        "min": 0,
+        "max": "1",
+        "short": "Contenuto narrativo della sezione"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:allergie.author",
+        "path": "Composition.section.section.author",
+        "min": 1,
+        "max": "*",
+        "short": "Autore della sezione",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerRoleCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLOrganizationCore"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:allergie.entry",
+        "path": "Composition.section.section.entry",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "profile",
+              "path": "resolve()"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:allergie.entry:allergyIntolerance",
+        "path": "Composition.section.section.entry",
+        "sliceName": "allergyIntolerance",
+        "short": "Allergie (AllergyIntolerance)",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLAllergyIntoleranceCore"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:precedentiEsami",
+        "path": "Composition.section.section",
+        "sliceName": "precedentiEsami",
+        "short": "Precedenti Esami Eseguiti",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:precedentiEsami.title",
+        "path": "Composition.section.section.title",
+        "min": 0,
+        "max": "1",
+        "short": "Titolo della sezione"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:precedentiEsami.code",
+        "path": "Composition.section.section.code",
+        "min": 0,
+        "max": "1",
+        "short": "Codice che identifica il tipo di sezione"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:precedentiEsami.code.coding.system",
+        "path": "Composition.section.section.code.coding.system",
+        "min": 0,
+        "max": "1",
+        "short": "Sistema di codifica",
+        "comment": "LOINC (OID 2.16.840.1.113883.6.1)",
+        "fixedUri": "http://loinc.org"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:precedentiEsami.code.coding.version",
+        "path": "Composition.section.section.code.coding.version",
+        "min": 0,
+        "max": "1",
+        "short": "Versione del sistema di codifica"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:precedentiEsami.code.coding.code",
+        "path": "Composition.section.section.code.coding.code",
+        "min": 0,
+        "max": "1",
+        "short": "Valore del codice",
+        "fixedCode": "67803-7"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:precedentiEsami.code.coding.display",
+        "path": "Composition.section.section.code.coding.display",
+        "min": 0,
+        "max": "1",
+        "short": "Descrizione leggibile del codice"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:precedentiEsami.text",
+        "path": "Composition.section.section.text",
+        "min": 0,
+        "max": "1",
+        "short": "Contenuto narrativo della sezione"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:precedentiEsami.author",
+        "path": "Composition.section.section.author",
+        "min": 1,
+        "max": "*",
+        "short": "Autore della sezione",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerRoleCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLOrganizationCore"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:terapieFarmacologichePregresse",
+        "path": "Composition.section.section",
+        "sliceName": "terapieFarmacologichePregresse",
+        "short": "Terapie Farmacologiche Pregresse",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:terapieFarmacologichePregresse.title",
+        "path": "Composition.section.section.title",
+        "min": 0,
+        "max": "1",
+        "short": "Titolo della sezione"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:terapieFarmacologichePregresse.code",
+        "path": "Composition.section.section.code",
+        "min": 0,
+        "max": "1",
+        "short": "Codice che identifica il tipo di sezione"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:terapieFarmacologichePregresse.code.coding.system",
+        "path": "Composition.section.section.code.coding.system",
+        "min": 0,
+        "max": "1",
+        "short": "Sistema di codifica",
+        "comment": "LOINC (OID 2.16.840.1.113883.6.1)",
+        "fixedUri": "http://loinc.org"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:terapieFarmacologichePregresse.code.coding.version",
+        "path": "Composition.section.section.code.coding.version",
+        "min": 0,
+        "max": "1",
+        "short": "Versione del sistema di codifica"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:terapieFarmacologichePregresse.code.coding.code",
+        "path": "Composition.section.section.code.coding.code",
+        "min": 0,
+        "max": "1",
+        "short": "Valore del codice",
+        "fixedCode": "8677-7"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:terapieFarmacologichePregresse.code.coding.display",
+        "path": "Composition.section.section.code.coding.display",
+        "min": 0,
+        "max": "1",
+        "short": "Descrizione leggibile del codice"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:terapieFarmacologichePregresse.author",
+        "path": "Composition.section.section.author",
+        "min": 1,
+        "max": "*",
+        "short": "Autore della sezione",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerRoleCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLOrganizationCore"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:terapieFarmacologichePregresse.entry",
+        "path": "Composition.section.section.entry",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "profile",
+              "path": "resolve()"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:terapieFarmacologichePregresse.entry:medicationStatement",
+        "path": "Composition.section.section.entry",
+        "sliceName": "medicationStatement",
+        "short": "Terapie farmacologiche pregresse (MedicationStatement)",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLMedicationStatementTerapieFarmacologichePregresseRAP"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:terapiaOncologicaPregressa",
+        "path": "Composition.section.section",
+        "sliceName": "terapiaOncologicaPregressa",
+        "short": "Terapia Oncologica Pregressa",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:terapiaOncologicaPregressa.title",
+        "path": "Composition.section.section.title",
+        "min": 0,
+        "max": "1",
+        "short": "Titolo della sezione",
+        "fixedString": "Terapia Oncologica Pregressa"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:terapiaOncologicaPregressa.code",
+        "path": "Composition.section.section.code",
+        "min": 0,
+        "max": "1",
+        "short": "Codice che identifica il tipo di sezione"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:terapiaOncologicaPregressa.code.coding.system",
+        "path": "Composition.section.section.code.coding.system",
+        "min": 0,
+        "max": "1",
+        "short": "Sistema di codifica",
+        "comment": "LOINC (OID 2.16.840.1.113883.6.1)",
+        "fixedUri": "http://loinc.org"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:terapiaOncologicaPregressa.code.coding.version",
+        "path": "Composition.section.section.code.coding.version",
+        "min": 0,
+        "max": "1",
+        "short": "Versione del sistema di codifica"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:terapiaOncologicaPregressa.code.coding.code",
+        "path": "Composition.section.section.code.coding.code",
+        "min": 0,
+        "max": "1",
+        "short": "Valore del codice",
+        "fixedCode": "103567-4"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:terapiaOncologicaPregressa.code.coding.display",
+        "path": "Composition.section.section.code.coding.display",
+        "min": 0,
+        "max": "1",
+        "short": "Descrizione leggibile del codice"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:terapiaOncologicaPregressa.author",
+        "path": "Composition.section.section.author",
+        "min": 1,
+        "max": "*",
+        "short": "Autore della sezione",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerRoleCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLOrganizationCore"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:terapiaOncologicaPregressa.entry",
+        "path": "Composition.section.section.entry",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "profile",
+              "path": "resolve()"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:terapiaOncologicaPregressa.entry:medicationStatement",
+        "path": "Composition.section.section.entry",
+        "sliceName": "medicationStatement",
+        "short": "Terapia oncologica pregressa (MedicationStatement)",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLMedicationStatementTerapiaOncologicaPregressaRAP"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:precedentiTrattamenti",
+        "path": "Composition.section.section",
+        "sliceName": "precedentiTrattamenti",
+        "short": "Precedenti trattamenti e procedure chirurgiche e diagnostiche",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:precedentiTrattamenti.title",
+        "path": "Composition.section.section.title",
+        "min": 0,
+        "max": "1",
+        "short": "Titolo della sezione",
+        "fixedString": "Precedenti Trattamenti e Procedure"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:precedentiTrattamenti.code",
+        "path": "Composition.section.section.code",
+        "min": 0,
+        "max": "1",
+        "short": "Codice che identifica il tipo di sezione"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:precedentiTrattamenti.code.coding.system",
+        "path": "Composition.section.section.code.coding.system",
+        "min": 0,
+        "max": "1",
+        "short": "Sistema di codifica",
+        "comment": "LOINC (OID 2.16.840.1.113883.6.1)",
+        "fixedUri": "http://loinc.org"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:precedentiTrattamenti.code.coding.version",
+        "path": "Composition.section.section.code.coding.version",
+        "min": 0,
+        "max": "1",
+        "short": "Versione del sistema di codifica"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:precedentiTrattamenti.code.coding.code",
+        "path": "Composition.section.section.code.coding.code",
+        "min": 0,
+        "max": "1",
+        "short": "Valore del codice",
+        "fixedCode": "47519-4"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:precedentiTrattamenti.code.coding.display",
+        "path": "Composition.section.section.code.coding.display",
+        "min": 0,
+        "max": "1",
+        "short": "Descrizione leggibile del codice"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:precedentiTrattamenti.author",
+        "path": "Composition.section.section.author",
+        "min": 1,
+        "max": "*",
+        "short": "Autore della sezione",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerRoleCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLOrganizationCore"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:precedentiTrattamenti.entry",
+        "path": "Composition.section.section.entry",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "profile",
+              "path": "resolve()"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:precedentiTrattamenti.entry:procedure",
+        "path": "Composition.section.section.entry",
+        "sliceName": "procedure",
+        "short": "Precedenti trattamenti e procedure (Procedure)",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLProcedureTrattamentiPregressiRAP"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:indaginiRadiologiche",
+        "path": "Composition.section.section",
+        "sliceName": "indaginiRadiologiche",
+        "short": "Indagini Radiologiche",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:indaginiRadiologiche.title",
+        "path": "Composition.section.section.title",
+        "min": 0,
+        "max": "1",
+        "short": "Titolo della sezione"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:indaginiRadiologiche.code",
+        "path": "Composition.section.section.code",
+        "min": 0,
+        "max": "1",
+        "short": "Codice che identifica il tipo di sezione"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:indaginiRadiologiche.code.coding.system",
+        "path": "Composition.section.section.code.coding.system",
+        "min": 0,
+        "max": "1",
+        "short": "Sistema di codifica",
+        "comment": "LOINC (OID 2.16.840.1.113883.6.1)",
+        "fixedUri": "http://loinc.org"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:indaginiRadiologiche.code.coding.version",
+        "path": "Composition.section.section.code.coding.version",
+        "min": 0,
+        "max": "1",
+        "short": "Versione del sistema di codifica"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:indaginiRadiologiche.code.coding.code",
+        "path": "Composition.section.section.code.coding.code",
+        "min": 0,
+        "max": "1",
+        "short": "Valore del codice",
+        "fixedCode": "55114-3"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:indaginiRadiologiche.code.coding.display",
+        "path": "Composition.section.section.code.coding.display",
+        "min": 0,
+        "max": "1",
+        "short": "Descrizione leggibile del codice"
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:indaginiRadiologiche.author",
+        "path": "Composition.section.section.author",
+        "min": 1,
+        "max": "*",
+        "short": "Autore della sezione",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerRoleCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLOrganizationCore"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:indaginiRadiologiche.entry",
+        "path": "Composition.section.section.entry",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "profile",
+              "path": "resolve()"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Composition.section:notizieCliniche.section:indaginiRadiologiche.entry:imagingStudy",
+        "path": "Composition.section.section.entry",
+        "sliceName": "imagingStudy",
+        "short": "Indagini radiologiche (ImagingStudy)",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLImagingStudyRAP"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.section:procedura",
+        "path": "Composition.section",
+        "sliceName": "procedura",
+        "short": "Procedura",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "Composition.section:procedura.title",
+        "path": "Composition.section.title",
+        "min": 0,
+        "max": "1",
+        "short": "Titolo della sezione"
+      },
+      {
+        "id": "Composition.section:procedura.code",
+        "path": "Composition.section.code",
+        "min": 0,
+        "max": "1",
+        "short": "Codice che identifica il tipo di sezione"
+      },
+      {
+        "id": "Composition.section:procedura.code.coding.system",
+        "path": "Composition.section.code.coding.system",
+        "min": 0,
+        "max": "1",
+        "short": "Sistema di codifica",
+        "comment": "LOINC (OID 2.16.840.1.113883.6.1)",
+        "fixedUri": "http://loinc.org"
+      },
+      {
+        "id": "Composition.section:procedura.code.coding.code",
+        "path": "Composition.section.code.coding.code",
+        "min": 0,
+        "max": "1",
+        "short": "Valore del codice",
+        "fixedCode": "29300-1"
+      },
+      {
+        "id": "Composition.section:procedura.code.coding.display",
+        "path": "Composition.section.code.coding.display",
+        "min": 0,
+        "max": "1",
+        "short": "Descrizione leggibile del codice"
+      },
+      {
+        "id": "Composition.section:procedura.author",
+        "path": "Composition.section.author",
+        "min": 1,
+        "max": "*",
+        "short": "Autore della sezione",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerRoleCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLOrganizationCore"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.section:procedura.entry",
+        "path": "Composition.section.entry",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "profile",
+              "path": "resolve()"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Composition.section:procedura.entry:procedura",
+        "path": "Composition.section.entry",
+        "sliceName": "procedura",
+        "short": "Procedura campione (Observation)",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLObservationProceduraRAP"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.section:osservazioneMacroscopica",
+        "path": "Composition.section",
+        "sliceName": "osservazioneMacroscopica",
+        "short": "Osservazione Macroscopica",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Composition.section:osservazioneMacroscopica.title",
+        "path": "Composition.section.title",
+        "min": 0,
+        "max": "1",
+        "short": "Titolo della sezione"
+      },
+      {
+        "id": "Composition.section:osservazioneMacroscopica.code",
+        "path": "Composition.section.code",
+        "min": 0,
+        "max": "1",
+        "short": "Codice che identifica il tipo di sezione"
+      },
+      {
+        "id": "Composition.section:osservazioneMacroscopica.code.coding.system",
+        "path": "Composition.section.code.coding.system",
+        "min": 0,
+        "max": "1",
+        "short": "Sistema di codifica",
+        "comment": "LOINC (OID 2.16.840.1.113883.6.1)",
+        "fixedUri": "http://loinc.org"
+      },
+      {
+        "id": "Composition.section:osservazioneMacroscopica.code.coding.version",
+        "path": "Composition.section.code.coding.version",
+        "min": 0,
+        "max": "1",
+        "short": "Versione del sistema di codifica"
+      },
+      {
+        "id": "Composition.section:osservazioneMacroscopica.code.coding.code",
+        "path": "Composition.section.code.coding.code",
+        "min": 0,
+        "max": "1",
+        "short": "Valore del codice",
+        "fixedCode": "22634-0"
+      },
+      {
+        "id": "Composition.section:osservazioneMacroscopica.code.coding.display",
+        "path": "Composition.section.code.coding.display",
+        "min": 0,
+        "max": "1",
+        "short": "Descrizione leggibile del codice"
+      },
+      {
+        "id": "Composition.section:osservazioneMacroscopica.author",
+        "path": "Composition.section.author",
+        "min": 1,
+        "max": "*",
+        "short": "Autore della sezione",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerRoleCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLOrganizationCore"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.section:osservazioneMacroscopica.entry",
+        "path": "Composition.section.entry",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "profile",
+              "path": "resolve()"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Composition.section:osservazioneMacroscopica.entry:osservazione",
+        "path": "Composition.section.entry",
+        "sliceName": "osservazione",
+        "short": "Osservazione macroscopica (Observation)",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLObservationOsservazioneRAP"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.section:osservazioneMicroscopica",
+        "path": "Composition.section",
+        "sliceName": "osservazioneMicroscopica",
+        "short": "Osservazione Microscopica",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Composition.section:osservazioneMicroscopica.title",
+        "path": "Composition.section.title",
+        "min": 0,
+        "max": "1",
+        "short": "Titolo della sezione"
+      },
+      {
+        "id": "Composition.section:osservazioneMicroscopica.code",
+        "path": "Composition.section.code",
+        "min": 0,
+        "max": "1",
+        "short": "Codice che identifica il tipo di sezione"
+      },
+      {
+        "id": "Composition.section:osservazioneMicroscopica.code.coding.system",
+        "path": "Composition.section.code.coding.system",
+        "min": 0,
+        "max": "1",
+        "short": "Sistema di codifica",
+        "comment": "LOINC (OID 2.16.840.1.113883.6.1)",
+        "fixedUri": "http://loinc.org"
+      },
+      {
+        "id": "Composition.section:osservazioneMicroscopica.code.coding.version",
+        "path": "Composition.section.code.coding.version",
+        "min": 0,
+        "max": "1",
+        "short": "Versione del sistema di codifica"
+      },
+      {
+        "id": "Composition.section:osservazioneMicroscopica.code.coding.code",
+        "path": "Composition.section.code.coding.code",
+        "min": 0,
+        "max": "1",
+        "short": "Valore del codice",
+        "fixedCode": "22635-7"
+      },
+      {
+        "id": "Composition.section:osservazioneMicroscopica.code.coding.display",
+        "path": "Composition.section.code.coding.display",
+        "min": 0,
+        "max": "1",
+        "short": "Descrizione leggibile del codice"
+      },
+      {
+        "id": "Composition.section:osservazioneMicroscopica.author",
+        "path": "Composition.section.author",
+        "min": 1,
+        "max": "*",
+        "short": "Autore della sezione",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerRoleCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLOrganizationCore"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.section:osservazioneMicroscopica.entry",
+        "path": "Composition.section.entry",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "profile",
+              "path": "resolve()"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Composition.section:osservazioneMicroscopica.entry:osservazione",
+        "path": "Composition.section.entry",
+        "sliceName": "osservazione",
+        "short": "Osservazione microscopica (Observation)",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLObservationOsservazioneRAP"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.section:statoMargine",
+        "path": "Composition.section",
+        "sliceName": "statoMargine",
+        "short": "Stato del Margine",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Composition.section:statoMargine.title",
+        "path": "Composition.section.title",
+        "min": 0,
+        "max": "1",
+        "short": "Titolo della sezione"
+      },
+      {
+        "id": "Composition.section:statoMargine.code",
+        "path": "Composition.section.code",
+        "min": 0,
+        "max": "1",
+        "short": "Codice che identifica il tipo di sezione"
+      },
+      {
+        "id": "Composition.section:statoMargine.code.coding.system",
+        "path": "Composition.section.code.coding.system",
+        "min": 0,
+        "max": "1",
+        "short": "Sistema di codifica",
+        "comment": "LOINC (OID 2.16.840.1.113883.6.1)",
+        "fixedUri": "http://loinc.org"
+      },
+      {
+        "id": "Composition.section:statoMargine.code.coding.version",
+        "path": "Composition.section.code.coding.version",
+        "min": 0,
+        "max": "1",
+        "short": "Versione del sistema di codifica"
+      },
+      {
+        "id": "Composition.section:statoMargine.code.coding.code",
+        "path": "Composition.section.code.coding.code",
+        "min": 0,
+        "max": "1",
+        "short": "Valore del codice",
+        "fixedCode": "33755-0"
+      },
+      {
+        "id": "Composition.section:statoMargine.code.coding.display",
+        "path": "Composition.section.code.coding.display",
+        "min": 0,
+        "max": "1",
+        "short": "Descrizione leggibile del codice"
+      },
+      {
+        "id": "Composition.section:statoMargine.author",
+        "path": "Composition.section.author",
+        "min": 1,
+        "max": "*",
+        "short": "Autore della sezione",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerRoleCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLOrganizationCore"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.section:statoMargine.entry",
+        "path": "Composition.section.entry",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "profile",
+              "path": "resolve()"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Composition.section:statoMargine.entry:statoMargine",
+        "path": "Composition.section.entry",
+        "sliceName": "statoMargine",
+        "short": "Stato del margine (Observation)",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLObservationStatoMargineRAP"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.section:epicrisi",
+        "path": "Composition.section",
+        "sliceName": "epicrisi",
+        "short": "Epicrisi",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Composition.section:epicrisi.title",
+        "path": "Composition.section.title",
+        "min": 0,
+        "max": "1",
+        "short": "Titolo della sezione"
+      },
+      {
+        "id": "Composition.section:epicrisi.code",
+        "path": "Composition.section.code",
+        "min": 0,
+        "max": "1",
+        "short": "Codice che identifica il tipo di sezione"
+      },
+      {
+        "id": "Composition.section:epicrisi.code.coding.system",
+        "path": "Composition.section.code.coding.system",
+        "min": 0,
+        "max": "1",
+        "short": "Sistema di codifica",
+        "comment": "LOINC (OID 2.16.840.1.113883.6.1)",
+        "fixedUri": "http://loinc.org"
+      },
+      {
+        "id": "Composition.section:epicrisi.code.coding.version",
+        "path": "Composition.section.code.coding.version",
+        "min": 0,
+        "max": "1",
+        "short": "Versione del sistema di codifica"
+      },
+      {
+        "id": "Composition.section:epicrisi.code.coding.code",
+        "path": "Composition.section.code.coding.code",
+        "min": 0,
+        "max": "1",
+        "short": "Valore del codice",
+        "fixedCode": "85691-4"
+      },
+      {
+        "id": "Composition.section:epicrisi.code.coding.display",
+        "path": "Composition.section.code.coding.display",
+        "min": 0,
+        "max": "1",
+        "short": "Descrizione leggibile del codice"
+      },
+      {
+        "id": "Composition.section:epicrisi.author",
+        "path": "Composition.section.author",
+        "min": 1,
+        "max": "*",
+        "short": "Autore della sezione",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerRoleCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLOrganizationCore"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.section:analisiSupplementari",
+        "path": "Composition.section",
+        "sliceName": "analisiSupplementari",
+        "short": "Analisi supplementari dei campioni",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Composition.section:analisiSupplementari.title",
+        "path": "Composition.section.title",
+        "min": 0,
+        "max": "1",
+        "short": "Titolo della sezione"
+      },
+      {
+        "id": "Composition.section:analisiSupplementari.code",
+        "path": "Composition.section.code",
+        "min": 0,
+        "max": "1",
+        "short": "Codice che identifica il tipo di sezione"
+      },
+      {
+        "id": "Composition.section:analisiSupplementari.code.coding.system",
+        "path": "Composition.section.code.coding.system",
+        "min": 0,
+        "max": "1",
+        "short": "Sistema di codifica",
+        "comment": "LOINC (OID 2.16.840.1.113883.6.1)",
+        "fixedUri": "http://loinc.org"
+      },
+      {
+        "id": "Composition.section:analisiSupplementari.code.coding.version",
+        "path": "Composition.section.code.coding.version",
+        "min": 0,
+        "max": "1",
+        "short": "Versione del sistema di codifica"
+      },
+      {
+        "id": "Composition.section:analisiSupplementari.code.coding.code",
+        "path": "Composition.section.code.coding.code",
+        "min": 0,
+        "max": "1",
+        "short": "Valore del codice",
+        "fixedCode": "22639-9"
+      },
+      {
+        "id": "Composition.section:analisiSupplementari.code.coding.display",
+        "path": "Composition.section.code.coding.display",
+        "min": 0,
+        "max": "1",
+        "short": "Descrizione leggibile del codice"
+      },
+      {
+        "id": "Composition.section:analisiSupplementari.author",
+        "path": "Composition.section.author",
+        "min": 1,
+        "max": "*",
+        "short": "Autore della sezione",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerRoleCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLOrganizationCore"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.section:analisiSupplementari.entry",
+        "path": "Composition.section.entry",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "profile",
+              "path": "resolve()"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Composition.section:analisiSupplementari.entry:osservazione",
+        "path": "Composition.section.entry",
+        "sliceName": "osservazione",
+        "short": "Analisi supplementari (Observation)",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLObservationOsservazioneRAP"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.section:diagnosi",
+        "path": "Composition.section",
+        "sliceName": "diagnosi",
+        "short": "Diagnosi",
+        "min": 1,
+        "max": "1"
+      },
+      {
+        "id": "Composition.section:diagnosi.title",
+        "path": "Composition.section.title",
+        "min": 0,
+        "max": "1",
+        "short": "Titolo della sezione"
+      },
+      {
+        "id": "Composition.section:diagnosi.code",
+        "path": "Composition.section.code",
+        "min": 0,
+        "max": "1",
+        "short": "Codice che identifica il tipo di sezione"
+      },
+      {
+        "id": "Composition.section:diagnosi.code.coding.system",
+        "path": "Composition.section.code.coding.system",
+        "min": 0,
+        "max": "1",
+        "short": "Sistema di codifica",
+        "comment": "LOINC (OID 2.16.840.1.113883.6.1)",
+        "fixedUri": "http://loinc.org"
+      },
+      {
+        "id": "Composition.section:diagnosi.code.coding.version",
+        "path": "Composition.section.code.coding.version",
+        "min": 0,
+        "max": "1",
+        "short": "Versione del sistema di codifica"
+      },
+      {
+        "id": "Composition.section:diagnosi.code.coding.code",
+        "path": "Composition.section.code.coding.code",
+        "min": 0,
+        "max": "1",
+        "short": "Valore del codice",
+        "fixedCode": "22637-3"
+      },
+      {
+        "id": "Composition.section:diagnosi.code.coding.display",
+        "path": "Composition.section.code.coding.display",
+        "min": 0,
+        "max": "1",
+        "short": "Descrizione leggibile del codice"
+      },
+      {
+        "id": "Composition.section:diagnosi.author",
+        "path": "Composition.section.author",
+        "min": 1,
+        "max": "*",
+        "short": "Autore della sezione",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerRoleCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLOrganizationCore"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.section:diagnosi.entry",
+        "path": "Composition.section.entry",
+        "slicing": {
+          "discriminator": [
+            {
+              "type": "profile",
+              "path": "resolve()"
+            }
+          ],
+          "ordered": false,
+          "rules": "open"
+        }
+      },
+      {
+        "id": "Composition.section:diagnosi.entry:diagnosiAP",
+        "path": "Composition.section.entry",
+        "sliceName": "diagnosiAP",
+        "short": "Diagnosi AP (Observation)",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLObservationDiagnosiAPRAP"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.section:diagnosi.entry:classificazioneTumore",
+        "path": "Composition.section.entry",
+        "sliceName": "classificazioneTumore",
+        "short": "Classificazione tumore (Observation)",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLObservationClassificazioneTumoreRAP"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.section:diagnosi.entry:formulaTumore",
+        "path": "Composition.section.entry",
+        "sliceName": "formulaTumore",
+        "short": "Formula tumore (Observation)",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLObservationFormulaTumoreRAP"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "Composition.section:ulterioriAccertamenti",
+        "path": "Composition.section",
+        "sliceName": "ulterioriAccertamenti",
+        "short": "Ulteriori accertamenti diagnostici",
+        "min": 0,
+        "max": "1"
+      },
+      {
+        "id": "Composition.section:ulterioriAccertamenti.title",
+        "path": "Composition.section.title",
+        "min": 0,
+        "max": "1",
+        "short": "Titolo della sezione"
+      },
+      {
+        "id": "Composition.section:ulterioriAccertamenti.code",
+        "path": "Composition.section.code",
+        "min": 0,
+        "max": "1",
+        "short": "Codice che identifica il tipo di sezione"
+      },
+      {
+        "id": "Composition.section:ulterioriAccertamenti.code.coding.system",
+        "path": "Composition.section.code.coding.system",
+        "min": 0,
+        "max": "1",
+        "short": "Sistema di codifica",
+        "comment": "LOINC (OID 2.16.840.1.113883.6.1)",
+        "fixedUri": "http://loinc.org"
+      },
+      {
+        "id": "Composition.section:ulterioriAccertamenti.code.coding.version",
+        "path": "Composition.section.code.coding.version",
+        "min": 0,
+        "max": "1",
+        "short": "Versione del sistema di codifica"
+      },
+      {
+        "id": "Composition.section:ulterioriAccertamenti.code.coding.code",
+        "path": "Composition.section.code.coding.code",
+        "min": 0,
+        "max": "1",
+        "short": "Valore del codice",
+        "fixedCode": "62385-0"
+      },
+      {
+        "id": "Composition.section:ulterioriAccertamenti.code.coding.display",
+        "path": "Composition.section.code.coding.display",
+        "min": 0,
+        "max": "1",
+        "short": "Descrizione leggibile del codice"
+      },
+      {
+        "id": "Composition.section:ulterioriAccertamenti.author",
+        "path": "Composition.section.author",
+        "min": 1,
+        "max": "*",
+        "short": "Autore della sezione",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerRoleCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPractitionerCore",
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLOrganizationCore"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

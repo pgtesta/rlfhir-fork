@@ -1,0 +1,51 @@
+{
+  "resourceType": "StructureDefinition",
+  "url": "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLMediaRAP",
+  "name": "RLMediaRAP",
+  "title": "Media RAP",
+  "status": "draft",
+  "date": "2026-12-09",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "Media",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/Media",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "Media",
+        "path": "Media",
+        "short": "Oggetti multimediali correlati"
+      },
+      {
+        "id": "Media.status",
+        "path": "Media.status",
+        "min": 1,
+        "max": "1",
+        "short": "Stato dell'oggetto multimediale"
+      },
+      {
+        "id": "Media.content",
+        "path": "Media.content",
+        "min": 1,
+        "max": "1",
+        "short": "Contenuto multimediale"
+      },
+      {
+        "id": "Media.content.contentType",
+        "path": "Media.content.contentType",
+        "min": 1,
+        "max": "1",
+        "short": "Tipo del contenuto (es. image, audio, video)"
+      },
+      {
+        "id": "Media.content.data",
+        "path": "Media.content.data",
+        "min": 1,
+        "max": "1",
+        "short": "Dati del contenuto codificati in base64"
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "resourceType": "MedicationStatement",
+  "id": "Example-MedicationStatementTerapiaOncologicaPregressa-1-RAP",
+  "meta": {
+    "lastUpdated": "2026-12-09T11:00:00+01:00",
+    "profile": [
+      "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLMedicationStatementTerapiaOncologicaPregressaRAP"
+    ],
+    "versionId": "1"
+  },
+  "status": "completed",
+  "medicationCodeableConcept": {
+    "text": "Chemioterapia adiuvante"
+  },
+  "subject": {
+    "reference": "Patient/a1b2c3d4-1234-5678-9abc-def012345678",
+    "display": "Mario Rossi"
+  },
+  "effectiveDateTime": "2023-09-01",
+  "partOf": [
+    {
+      "reference": "Procedure/Example-ProcedureTrattamentiPregressi-1-RAP"
+    }
+  ],
+  "dosage": [
+    {
+      "route": {
+        "coding": [
+          { "system": "http://snomed.info/sct", "code": "47625008", "display": "Via endovenosa" }
+        ]
+      },
+      "site": [
+        {
+          "coding": [
+            { "system": "http://snomed.info/sct", "code": "368208006", "display": "Braccio sinistro" }
+          ]
+        }
+      ],
+      "doseAndRate": [
+        {
+          "doseRange": {
+            "low": { "value": 75, "unit": "mg/m2" },
+            "high": { "value": 100, "unit": "mg/m2" }
+          },
+          "rateRange": {
+            "low": { "value": 50, "unit": "mg/h" },
+            "high": { "value": 100, "unit": "mg/h" }
+          }
+        }
+      ]
+    }
+  ]
+}

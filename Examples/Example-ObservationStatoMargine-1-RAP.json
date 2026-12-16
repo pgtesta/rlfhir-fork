@@ -1,0 +1,32 @@
+{
+  "resourceType": "Observation",
+  "id": "Example-ObservationStatoMargine-1-RAP",
+  "meta": {
+    "lastUpdated": "2026-12-09T11:00:00+01:00",
+    "profile": [
+      "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLObservationStatoMargineRAP"
+    ],
+    "versionId": "1"
+  },
+  "status": "final",
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "33738-6",
+        "display": "Margini"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/a1b2c3d4-1234-5678-9abc-def012345678",
+    "display": "Mario Rossi"
+  },
+  "valueString": "Margine profondo libero da neoplasia",
+  "effectivePeriod": {
+    "start": "2026-12-02T10:00:00+01:00"
+  },
+  "bodySite": {
+    "text": "Margine profondo"
+  }
+}

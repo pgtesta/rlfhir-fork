@@ -1,0 +1,94 @@
+{
+  "resourceType": "StructureDefinition",
+  "url": "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLImagingStudyRAP",
+  "name": "RLImagingStudyRAP",
+  "title": "ImagingStudy RAP",
+  "status": "draft",
+  "date": "2026-12-09",
+  "fhirVersion": "4.0.1",
+  "kind": "resource",
+  "abstract": false,
+  "type": "ImagingStudy",
+  "baseDefinition": "http://hl7.org/fhir/StructureDefinition/ImagingStudy",
+  "derivation": "constraint",
+  "differential": {
+    "element": [
+      {
+        "id": "ImagingStudy",
+        "path": "ImagingStudy",
+        "short": "Indagini radiologiche"
+      },
+      {
+        "id": "ImagingStudy.modality",
+        "path": "ImagingStudy.modality",
+        "min": 1,
+        "max": "1",
+        "short": "Modalità di acquisizione dell'indagine"
+      },
+      {
+        "id": "ImagingStudy.modality.code",
+        "path": "ImagingStudy.modality.code",
+        "min": 1,
+        "max": "1",
+        "short": "Valore del codice"
+      },
+      {
+        "id": "ImagingStudy.modality.system",
+        "path": "ImagingStudy.modality.system",
+        "min": 1,
+        "max": "1",
+        "short": "Sistema di codifica"
+      },
+      {
+        "id": "ImagingStudy.modality.version",
+        "path": "ImagingStudy.modality.version",
+        "min": 0,
+        "max": "1",
+        "short": "Versione del sistema di codifica"
+      },
+      {
+        "id": "ImagingStudy.modality.display",
+        "path": "ImagingStudy.modality.display",
+        "min": 0,
+        "max": "1",
+        "short": "Descrizione leggibile del codice"
+      },
+      {
+        "id": "ImagingStudy.status",
+        "path": "ImagingStudy.status",
+        "min": 1,
+        "max": "1",
+        "short": "Stato corrente dello studio"
+      },
+      {
+        "id": "ImagingStudy.started",
+        "path": "ImagingStudy.started",
+        "min": 0,
+        "max": "1",
+        "short": "Data e ora di inizio dello studio"
+      },
+      {
+        "id": "ImagingStudy.description",
+        "path": "ImagingStudy.description",
+        "min": 0,
+        "max": "1",
+        "short": "Descrizione testuale dello studio"
+      },
+      {
+        "id": "ImagingStudy.subject",
+        "path": "ImagingStudy.subject",
+        "min": 1,
+        "max": "1",
+        "short": "Soggetto a cui si riferisce lo studio",
+        "type": [
+          {
+            "code": "Reference",
+            "targetProfile": [
+              "https://fhir.siss.regione.lombardia.it/StructureDefinition/RLPatientCore"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
