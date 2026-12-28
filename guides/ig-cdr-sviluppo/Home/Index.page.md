@@ -4,6 +4,14 @@ Questa Implementation Guide (IG) FHIR R4 descrive il modello dati del **Clinical
 
 I profili definiti in questa guida stabiliscono vincoli e regole comuni per la rappresentazione e lo scambio di questi dati, con l'obiettivo di favorire implementazioni coerenti tra i sistemi che interagiscono con il CDR.
 
+<div class="alert alert-warning">
+Questa pagina IG fa riferimento a integrazioni che non sono ancora in produzione. 
+
+Il contenuto del sito rappresenterà a regime la Guida di Implementazione del progetto CDR per Regione Lombardia. 
+
+Attualmente viene descritta una panoramica del progetto \[si veda {{pagelink:Home/Contesto/Panoramica-di-progetto.page.md}}\]. In questa prima fase, i dati raccolti nel CDR sono esclusivamente i dati dei documenti prodotti a livello aziendale per assistiti in regione o fuori regione.
+</div>
+
 ## Informazioni sulla versione
 
 | | |
